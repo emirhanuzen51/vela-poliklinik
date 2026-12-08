@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+/*
+ * VELA — "Kaymaktaşı ve Bronz"
+ * Aydınlık lüks: kaymaktaşı beyazı, taş, petrol mavisi ve bronz.
+ */
+@theme {
+  --color-alabaster: #faf7f2;
+  --color-stone: #f0e9de;
+  --color-sand: #e4d9c8;
+  --color-ink: #172426;
+  --color-mute: #5d6a6b;
+  --color-petrol: #12424a;
+  --color-petrol-2: #1b5a63;
+  --color-aqua: #dcebea;
+  --color-aqua-2: #eef5f4;
+  --color-bronze: #8f6236;
+  --color-bronze-soft: #ead9c2;
+
+  --font-sans: var(--font-outfit), system-ui, sans-serif;
+  --font-display: var(--font-marcellus), Georgia, serif;
+
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  background: var(--color-alabaster);
+  color: var(--color-ink);
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  font-family: var(--font-sans);
+  background: var(--color-alabaster);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+::selection {
+  background: var(--color-petrol);
+  color: var(--color-alabaster);
+}
+:focus-visible {
+  outline: 2px solid var(--color-bronze);
+  outline-offset: 3px;
+}
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lift {
+  box-shadow: 0 1px 0 rgba(23, 36, 38, 0.04), 0 26px 60px -32px rgba(18, 66, 74, 0.35);
+}
+.label {
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+.hairline {
+  background-image: linear-gradient(90deg, transparent, rgba(143, 98, 54, 0.45), transparent);
+  height: 1px;
+}
+.page-in {
+  animation: page-in 0.8s var(--ease-soft) both;
+}
+@keyframes page-in {
+  from { opacity: 0.001; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+.pulse-dot::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 999px;
+  border: 2px solid currentColor;
+  opacity: 0.5;
+  animation: pulse 2s ease-out infinite;
+}
+@keyframes pulse {
+  from { transform: scale(0.6); opacity: 0.6; }
+  to { transform: scale(1.6); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

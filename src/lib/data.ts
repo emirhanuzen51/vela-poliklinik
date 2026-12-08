@@ -8,10 +8,10 @@ export const site = {
   short: "Vela Poliklinik",
   city: "Ankara",
   district: "Çankaya",
-  address: "Tunalı Hilmi Caddesi No: 000, Kavaklıdere, Çankaya / Ankara",
-  phoneDisplay: "0 (312) 000 00 00",
-  phoneHref: "tel:+903120000000",
-  whatsapp: "905000000000",
+  address: "Tunalı Hilmi Caddesi No: 92, Kavaklıdere, Çankaya / Ankara",
+  phoneDisplay: "+90 543 944 83 29",
+  phoneHref: "tel:+905439448329",
+  whatsapp: "905439448329",
   email: "randevu@velapoliklinik.com.tr",
   hours: "Pazartesi – Cumartesi · 08.30 – 20.00",
   parking: "Vale ve kapalı otopark",
@@ -35,14 +35,14 @@ export function whatsappUrl(text?: string) {
 export const disclaimer =
   "Bu sitedeki bilgiler genel bilgilendirme amaçlıdır; muayene ve hekim değerlendirmesinin yerini tutmaz. Tedavi planı ve süreleri kişiye göre değişir.";
 
-export type Doctor = { id: string; name: string; title: string; dept: string[]; langs: string; days: string };
+export type Doctor = { id: string; name: string; title: string; dept: string[]; langs: string; days: string; photo: string };
 export const doctors: Doctor[] = [
-  { id: "deniz", name: "Deniz Aksoy", title: "Dr. Dt.", dept: ["cerrahi"], langs: "TR · EN", days: "Pzt · Çar · Cum" },
-  { id: "elif", name: "Elif Tan", title: "Uzm. Dt.", dept: ["ortodonti"], langs: "TR · EN", days: "Sal · Per · Cmt" },
-  { id: "can", name: "Can Özer", title: "Uzm. Dt.", dept: ["pedodonti"], langs: "TR", days: "Pzt – Cum" },
-  { id: "seda", name: "Seda Karan", title: "Dr. Dt.", dept: ["periodontoloji", "radyoloji"], langs: "TR · DE", days: "Pzt · Sal · Per" },
-  { id: "mert", name: "Mert Uysal", title: "Uzm. Dt.", dept: ["endodonti", "restoratif"], langs: "TR · EN", days: "Sal – Cmt" },
-  { id: "aylin", name: "Aylin Sezer", title: "Dr. Dt.", dept: ["protetik", "restoratif"], langs: "TR · EN · FR", days: "Pzt · Çar · Cmt" },
+  { id: "deniz", name: "Deniz Aksoy", title: "Dr. Dt.", dept: ["cerrahi"], langs: "TR · EN", days: "Pzt · Çar · Cum", photo: "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=500&q=80" },
+  { id: "elif", name: "Elif Tan", title: "Uzm. Dt.", dept: ["ortodonti"], langs: "TR · EN", days: "Sal · Per · Cmt", photo: "https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&w=500&q=80" },
+  { id: "can", name: "Can Özer", title: "Uzm. Dt.", dept: ["pedodonti"], langs: "TR", days: "Pzt – Cum", photo: "https://images.unsplash.com/photo-1537368910025-700350fe46c7?auto=format&fit=crop&w=500&q=80" },
+  { id: "seda", name: "Seda Karan", title: "Dr. Dt.", dept: ["periodontoloji", "radyoloji"], langs: "TR · DE", days: "Pzt · Sal · Per", photo: "https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=500&q=80" },
+  { id: "mert", name: "Mert Uysal", title: "Uzm. Dt.", dept: ["endodonti", "restoratif"], langs: "TR · EN", days: "Sal – Cmt", photo: "https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=500&q=80" },
+  { id: "aylin", name: "Aylin Sezer", title: "Dr. Dt.", dept: ["protetik", "restoratif"], langs: "TR · EN · FR", days: "Pzt · Çar · Cmt", photo: "https://images.unsplash.com/photo-1651008376811-b90baee60c1f?auto=format&fit=crop&w=500&q=80" },
 ];
 
 export type Dept = { slug: string; title: string; short: string; icon: string; image: string; lead: string; signs: string[]; treatments: string[] };

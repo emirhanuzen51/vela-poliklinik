@@ -212,9 +212,8 @@ export function Doctors() {
           {doctors.map((d, i) => (
             <Reveal key={d.id} delay={(i % 3) * 0.08}>
               <article className="group flex h-full items-center gap-5 rounded-[1.75rem] bg-white p-6 lift">
-                <span className="relative grid h-24 w-24 shrink-0 place-items-center rounded-full bg-gradient-to-br from-aqua to-stone font-display text-[2rem] text-petrol ring-1 ring-petrol/10 transition-transform duration-500 group-hover:scale-105">
-                  {initials(d.name)}
-                  <span className="absolute -bottom-1 -right-1 rounded-full bg-petrol px-2 py-0.5 text-[10px] tracking-wider text-alabaster">{d.langs.split(" · ").length} dil</span>
+                <span className="relative h-24 w-24 shrink-0 overflow-hidden rounded-full bg-aqua ring-2 ring-petrol/15 transition-transform duration-500 group-hover:scale-105">
+                  <img src={d.photo} alt={`${d.title} ${d.name}`} loading="lazy" className="h-full w-full object-cover object-top" />
                 </span>
                 <span className="min-w-0">
                   <span className="block text-[12px] font-medium text-bronze">{d.title}</span>
@@ -225,6 +224,24 @@ export function Doctors() {
               </article>
             </Reveal>
           ))}
+        </div>
+
+        {/* Anlaşmalı Kurumlar & Teknoloji Markaları */}
+        <div className="mt-16 rounded-[2rem] border border-petrol/10 bg-white/80 p-8 sm:p-10">
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+            <div>
+              <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-bronze">Anlaşmalı Kurumlar & Teknoloji</p>
+              <p className="mt-1 font-display text-2xl text-petrol">Özel sağlık sigortaları ve dünya standardı altyapı</p>
+            </div>
+            <span className="text-xs text-mute">Temsili iş ortakları</span>
+          </div>
+          <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+            {["Allianz", "Acıbadem Sigorta", "AXA Sağlık", "Straumann", "iTero 3D", "Zeiss Mikroskop"].map((brand) => (
+              <div key={brand} className="grid h-14 place-items-center rounded-2xl border border-petrol/10 bg-alabaster px-3 text-center text-sm font-semibold tracking-wide text-petrol/80">
+                {brand}
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>

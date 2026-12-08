@@ -3,6 +3,7 @@ import { Marcellus, Outfit } from "next/font/google";
 import "./globals.css";
 import { depts, site } from "@/lib/data";
 import { Footer, Header } from "@/components/chrome";
+import { FloatingContact, LocationMap } from "@/components/contact-dock";
 import { SmoothScroll } from "@/components/motion";
 
 const marcellus = Marcellus({ subsets: ["latin", "latin-ext"], weight: "400", variable: "--font-marcellus", display: "swap" });
@@ -38,7 +39,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <SmoothScroll />
         <Header />
         <main id="icerik">{children}</main>
+        <LocationMap />
         <Footer />
+        <FloatingContact />
       </body>
     </html>
   );
